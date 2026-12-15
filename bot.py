@@ -1349,7 +1349,7 @@ async def ban_command(message: Message):
         INSERT OR REPLACE INTO banned_users(user_id, banned_by, username, name, message_link)
         VALUES (?, ?, ?, ?, ?)
     """, (uid, message.from_user.id, username, name, message_link(message.reply_to_message)))
-    await message.answer("Готово.")
+    await message.answer("Сделано, мой господин.")
 
 
 @dp.message(Command("unban"))
@@ -1365,7 +1365,7 @@ async def unban_command(message: Message):
     with closing(db_connect()) as conn:
         with conn:
             cur = conn.execute("DELETE FROM banned_users WHERE user_id=?", (uid,))
-    await message.answer("Готово.")
+    await message.answer("Сделано, мой господин.")
 
 
 @dp.message(Command("banlist"))
